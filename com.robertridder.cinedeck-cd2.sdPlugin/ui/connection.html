@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#202020" />
+    <title>Cinedeck CD2 Settings</title>
+    <link rel="stylesheet" href="https://sdpi-components.dev/releases/v4/sdpi.css" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <style>
+        body { margin: 0; padding: 10px; }
+        sdpi-item { margin: 8px 0; }
+        #testStatus { font-size: 11px; color: #aaa; min-height: 16px; }
+    </style>
+</head>
+<body>
+    <div class="sdpi-wrapper">
+        <sdpi-item label="Cinedeck Host">
+            <sdpi-textfield
+                setting="baseUrl"
+                global
+                placeholder="http://localhost:8989"
+                value="http://localhost:8989">
+            </sdpi-textfield>
+        </sdpi-item>
+
+        <sdpi-item label="Deck Name">
+            <sdpi-textfield
+                setting="deckName"
+                global
+                placeholder="Deck1"
+                value="Deck1">
+            </sdpi-textfield>
+        </sdpi-item>
+
+        <sdpi-item label="Channel Base">
+            <sdpi-textfield
+                setting="channelBase"
+                global
+                type="number"
+                min="0"
+                max="1"
+                step="1"
+                value="1">
+            </sdpi-textfield>
+        </sdpi-item>
+
+        <sdpi-item label="Row Index">
+            <sdpi-textfield
+                setting="rowIndex"
+                type="number"
+                min="0"
+                max="3"
+                step="1"
+                value="0">
+            </sdpi-textfield>
+        </sdpi-item>
+
+        <sdpi-item label="Poll Interval (ms)">
+            <sdpi-textfield
+                setting="pollIntervalMs"
+                global
+                type="number"
+                min="250"
+                max="5000"
+                step="250"
+                value="1000">
+            </sdpi-textfield>
+        </sdpi-item>
+
+        <sdpi-item label="Connection">
+            <button id="testConnection" class="sdpi-item-value">Test Connection</button>
+        </sdpi-item>
+
+        <sdpi-item label="">
+            <div id="testStatus"></div>
+        </sdpi-item>
+    </div>
+
+    <script>
+        window.addEventListener("load", () => {
+            const { streamDeckClient } = SDPIComponents;
+            const testButton = document.getElementById("testConnection");
+            const testStatus = document.getElementById("testStatus");
+
+            testButton.addEventListener("click", async () => {
+                testStatus.textContent = "Testing...";
+                const globalSettings = await streamDeckClient.getGlobalSettings();
+                streamDeckClient.sendToPlugin({
+                    event: "testConnection",
+                    baseUrl: globalSettings.baseUrl
+                });
+            });
+
+            streamDeckClient.didReceivePluginMessage(({ payload }) => {
+                if (payload?.event !== "testConnectionResult") {
+                    return;
+                }
+
+                if (payload.ok) {
+                    testStatus.textContent = `Connected. Channels: ${payload.channelCount}, inputs: ${payload.inputCount}`;
+                } else {
+                    testStatus.textContent = payload.message ?? "Connection failed";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+	"Name": "Cinedeck CD2",
+	"Version": "0.1.0.0",
+	"Author": "RobertRidder",
+	"UUID": "com.robertridder.cinedeck-cd2",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"Category": "Cinedeck CD2",
+	"Description": "Control Cinedeck CD2 channels from Stream Deck XL.",
+	"Icon": "imgs/plugin/marketplace",
+	"CategoryIcon": "imgs/plugin/category",
+	"CodePath": "bin/plugin.js",
+	"PropertyInspectorPath": "ui/connection.html",
+	"Actions": [
+		{
+			"Name": "Channel Scroll Up",
+			"UUID": "com.robertridder.cinedeck-cd2.scroll-up",
+			"Icon": "imgs/actions/scroll-up/icon",
+			"Tooltip": "Scroll visible channels up",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/scroll-up/key", "TitleAlignment": "middle" }]
+		},
+		{
+			"Name": "Channel Scroll Down",
+			"UUID": "com.robertridder.cinedeck-cd2.scroll-down",
+			"Icon": "imgs/actions/scroll-down/icon",
+			"Tooltip": "Scroll visible channels down",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/scroll-down/key", "TitleAlignment": "middle" }]
+		},
+		{
+			"Name": "Channel Label",
+			"UUID": "com.robertridder.cinedeck-cd2.channel-label",
+			"Icon": "imgs/actions/channel/icon",
+			"Tooltip": "Channel label with signal and record state",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/channel/key", "TitleAlignment": "middle" },
+				{ "Image": "imgs/actions/channel/key-recording", "TitleAlignment": "middle" },
+				{ "Image": "imgs/actions/channel/key-nosignal", "TitleAlignment": "middle" }
+			]
+		},
+		{
+			"Name": "Source Display",
+			"UUID": "com.robertridder.cinedeck-cd2.source-display",
+			"Icon": "imgs/actions/source/icon",
+			"Tooltip": "Shows the Cinedeck source label",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/source/key", "TitleAlignment": "middle" }]
+		},
+		{
+			"Name": "Destination Display",
+			"UUID": "com.robertridder.cinedeck-cd2.destination-display",
+			"Icon": "imgs/actions/destination/icon",
+			"Tooltip": "Shows the Cinedeck record destination path",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/destination/key", "TitleAlignment": "middle" }]
+		},
+		{
+			"Name": "Play / Pause",
+			"UUID": "com.robertridder.cinedeck-cd2.play-pause",
+			"Icon": "imgs/actions/play/icon",
+			"Tooltip": "Play or pause the channel",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/play/key", "TitleAlignment": "middle" },
+				{ "Image": "imgs/actions/pause/key", "TitleAlignment": "middle" }
+			]
+		},
+		{
+			"Name": "Stop",
+			"UUID": "com.robertridder.cinedeck-cd2.stop",
+			"Icon": "imgs/actions/stop/icon",
+			"Tooltip": "Stop playback and recording",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/stop/key", "TitleAlignment": "middle" }]
+		},
+		{
+			"Name": "Record / Segment",
+			"UUID": "com.robertridder.cinedeck-cd2.record-segment",
+			"Icon": "imgs/actions/record/icon",
+			"Tooltip": "Record or create a segment while recording",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/record/key", "TitleAlignment": "middle" },
+				{ "Image": "imgs/actions/segment/key", "TitleAlignment": "middle" }
+			]
+		},
+		{
+			"Name": "Gang / Arm",
+			"UUID": "com.robertridder.cinedeck-cd2.gang-arm",
+			"Icon": "imgs/actions/gang/icon",
+			"Tooltip": "Arm channel for gang record",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/gang/key-off", "TitleAlignment": "middle" },
+				{ "Image": "imgs/actions/gang/key-on", "TitleAlignment": "middle" }
+			]
+		}
+	]
+}
